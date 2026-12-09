@@ -43,11 +43,11 @@ public interface LocalStorageProvider<T> extends StorageProvider<T, LocalStorage
 
     @Override
     default List<String> list(final String path) throws IOException {
-        final Path dirPath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(path));
+        final Path dirPath = resolveInsideRoot(StorageProviderUtil.sanitizePath(path));
         return StorageProviderUtil
             .listFiles(dirPath)
             .stream()
-            .map(getConfiguration().getPath()::relativize)
+            .map(getRootPath()::relativize)
             .map(Path::toString)
             .map(pathStr -> pathStr.replace('\\', '/'))
             .toList();
@@ -57,7 +57,7 @@ public interface LocalStorageProvider<T> extends StorageProvider<T, LocalStorage
     default T save(final String path, final String contentType, final byte[] payload,
                    final Map<String, String> metadata) throws IOException {
         final String sanitizedPath = StorageProviderUtil.sanitizePath(path);
-        final Path filePath = getConfiguration().getPath().resolve(sanitizedPath);
+        final Path filePath = resolveInsideRoot(sanitizedPath);
 
         final String md5 = StorageProviderUtil.md5(payload);
 
@@ -82,7 +82,7 @@ public interface LocalStorageProvider<T> extends StorageProvider<T, LocalStorage
     @Override
     default T load(final String path) throws IOException {
         final String sanitizedPath = StorageProviderUtil.sanitizePath(path);
-        final Path filePath = getConfiguration().getPath().resolve(sanitizedPath);
+        final Path filePath = resolveInsideRoot(sanitizedPath);
 
         final UserDefinedFileAttributeView view =
             Files.getFileAttributeView(filePath, UserDefinedFileAttributeView.class);
@@ -111,7 +111,7 @@ public interface LocalStorageProvider<T> extends StorageProvider<T, LocalStorage
 
     @Override
     default void delete(final String path) throws IOException {
-        final Path filePath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(path));
+        final Path filePath = resolveInsideRoot(StorageProviderUtil.sanitizePath(path));
         // Should not delete any directories
         if (Files.isDirectory(filePath)) {
             return;
@@ -121,16 +121,30 @@ public interface LocalStorageProvider<T> extends StorageProvider<T, LocalStorage
 
     @Override
     default void copy(final String fromPath, final String toPath) throws IOException {
-        final Path fromFilePath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(fromPath));
-        final Path toFilePath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(toPath));
+        final Path fromFilePath = resolveInsideRoot(StorageProviderUtil.sanitizePath(fromPath));
+        final Path toFilePath = resolveInsideRoot(StorageProviderUtil.sanitizePath(toPath));
         Files.copy(fromFilePath, toFilePath, StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
     }
 
     @Override
     default void move(final String fromPath, final String toPath) throws IOException {
-        final Path fromFilePath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(fromPath));
-        final Path toFilePath = getConfiguration().getPath().resolve(StorageProviderUtil.sanitizePath(toPath));
+        final Path fromFilePath = resolveInsideRoot(StorageProviderUtil.sanitizePath(fromPath));
+        final Path toFilePath = resolveInsideRoot(StorageProviderUtil.sanitizePath(toPath));
         Files.move(fromFilePath, toFilePath, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private Path getRootPath() {
+        return getConfiguration().getPath().toAbsolutePath().normalize();
+    }
+
+    // A path with ".." segments could otherwise reach files outside the storage folder.
+    private Path resolveInsideRoot(final String sanitizedPath) {
+        final Path rootPath = getRootPath();
+        final Path filePath = rootPath.resolve(sanitizedPath).normalize();
+        if (!filePath.startsWith(rootPath)) {
+            throw new IllegalArgumentException("Path is outside the storage folder: " + sanitizedPath);
+        }
+        return filePath;
     }
 
     private static String readAttribute(final UserDefinedFileAttributeView view, final String attribute)
