@@ -1,0 +1,13 @@
+# Changelog
+
+## [1.0.34](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.33...v1.0.34) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency org.jspecify:jspecify to v1.0.1 ([#720](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/720)) ([f979253](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/f979253356735950018a569d2d4023fded475121))
+* **deps:** update dependency org.testcontainers:testcontainers-bom to v2.0.4 ([#703](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/703)) ([bb758eb](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/bb758eb2f42be4272ffaadb99cb0105b449df758))
+* **deps:** update dependency org.testcontainers:testcontainers-bom to v2.0.5 ([#710](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/710)) ([16d4aaf](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/16d4aaf83bf16aec0fcb52d96320617f291513b4))
+* **deps:** update spring boot to v4.0.4 ([#704](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/704)) ([c32c6a1](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/c32c6a1ca84bb285d98553bd2e7122a36a4fe355))
+* **deps:** update spring boot to v4.0.5 ([#705](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/705)) ([8ec93c7](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/8ec93c7d344c7609b86bd8f22ddf28ae9ac7e39e))
+* **deps:** update spring boot to v4.2.0 ([#712](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/712)) ([6aa683e](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/6aa683e51b6f9ebbf4e03f568f2de45012a56c74))
