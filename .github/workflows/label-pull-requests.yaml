@@ -18,19 +18,3 @@ jobs:
         uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
         with:
           configuration-path: '.github/labeler.yaml'
-      - name: Conventional Release Labeler
-        uses: bcoe/conventional-release-labels@886f696738527c7be444262c327c89436dfb95a8 # v1.3.1
-        with:
-          ignore_label: 'ignore-for-release'
-          ignored_types: '["chore"]'
-          type_labels: |
-            {
-              "feat": "feature",
-              "fix": "fix",
-              "breaking": "breaking",
-              "build": "build",
-              "ci": "build",
-              "test": "test",
-              "refactor": "refactor",
-              "perf": "performance"
-            }
