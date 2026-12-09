@@ -1,12 +1,11 @@
 build:
-  - any:
-      - changed-files:
-      - '.github/**'
-      - 'pom.xml'
-      - '.gitignore'
-      - 'lombok.config'
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+          - 'pom.xml'
+          - '.gitignore'
+          - 'lombok.config'
 
 test:
-  - any:
-      - changed-files:
-      - 'src/test/**'
+  - changed-files:
+      - any-glob-to-any-file: 'src/test/**'
