@@ -1,0 +1,33 @@
+name: Bug report
+description: Something web storage does wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead. Paste any stack trace.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code and configuration that shows it.
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Starter version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Java and Spring Boot versions
+      placeholder: Java 25, Spring Boot 4.2.0
+    validations:
+      required: true
