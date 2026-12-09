@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.35](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.34...v1.0.35) (2026-12-09)
+
+
+### Bug Fixes
+
+* **storage:** refuse local paths that leave the storage folder ([#739](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/739)) ([7343330](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/73433300d88afe59a419c469ee66ed797085a6af))
+
 ## [1.0.34](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.33...v1.0.34) (2026-12-09)
 
 
