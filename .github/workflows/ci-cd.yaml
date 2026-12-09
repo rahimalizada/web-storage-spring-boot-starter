@@ -44,7 +44,7 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          slug: rahimalizada/method-profiler-spring-boot-starter
+          slug: rahimalizada/web-storage-spring-boot-starter
 
       - name: Codacy Coverage Reporter
         uses: codacy/codacy-coverage-reporter-action@v1.3.0

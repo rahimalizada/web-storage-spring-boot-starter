@@ -1,12 +1,14 @@
 name: Label Pull Requests
 
 on:
-  pull_request_target:
+  pull_request:
     types: [ opened, edited ]
 
 jobs:
   label:
     name: Label PRs
+    # Fork pull requests get a read-only token and cannot be labelled.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
