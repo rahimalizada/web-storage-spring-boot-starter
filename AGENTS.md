@@ -45,7 +45,8 @@ CI runs `mvn package` on every push to `main` and every pull request.
 ## Git and GitHub
 
 - Commit messages and pull request titles follow Conventional Commits:
-  `feat`, `fix`, `docs`, `test`, `refactor`, `ci`, `build`, `chore`.
+  `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `chore`; the `PR title`
+  workflow refuses any other pull request title.
 - Every change reaches `main` through a pull request from its own branch,
   squash-merged once CI passes.
 - Renovate opens the dependency updates and merges minor and patch ones by
