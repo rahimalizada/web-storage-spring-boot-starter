@@ -26,15 +26,3 @@ jobs:
 
       - name: Build with Maven
         run: mvn package -V -B -ntp
-
-      - name: Codecov Coverage Reporter
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: rahimalizada/web-storage-spring-boot-starter
-
-      - name: Codacy Coverage Reporter
-        uses: codacy/codacy-coverage-reporter-action@89d6c85cfafaec52c72b6c5e8b2878d33104c699 # v1.3.0
-        with:
-          project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
-          coverage-reports: target/site/jacoco/jacoco.xml
