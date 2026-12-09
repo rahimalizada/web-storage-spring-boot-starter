@@ -16,6 +16,7 @@ updates:
       interval: daily
     commit-message:
       prefix: ci
+      include: scope
     groups:
       minor-and-patch:
         update-types: [minor, patch]

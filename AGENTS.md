@@ -46,7 +46,8 @@ CI runs `mvn package` on every push to `main` and every pull request.
 
 - Commit messages and pull request titles follow Conventional Commits:
   `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `chore`; the `PR title`
-  workflow refuses any other pull request title.
+  workflow refuses any other pull request title. `chore` is only for dependency updates:
+  each makes a patch release, listed under Dependencies in the release notes.
 - Every change reaches `main` through a pull request from its own branch,
   squash-merged once CI passes.
 - Dependabot opens the dependency updates daily ([.github/dependabot.yml](.github/dependabot.yml)):
