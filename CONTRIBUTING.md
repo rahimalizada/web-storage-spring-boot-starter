@@ -25,7 +25,9 @@ mvn verify
 ## Releasing
 
 Maintainers only. A pushed `vX.Y.Z` tag on `main` builds the starter, sets
-that version, publishes it to Maven Central and creates a GitHub release.
+that version, publishes it to Maven Central and creates a GitHub release. The
+publishing job runs in the `release` environment, which alone may use the
+signing key and the Maven Central login, and stops if the tag is not on `main`.
 
 ```sh
 git tag vX.Y.Z
