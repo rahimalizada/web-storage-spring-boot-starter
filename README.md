@@ -156,7 +156,8 @@ mvn verify
 
 ## Contributing
 
-Issues and pull requests are welcome. Open an issue first for a larger change.
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report a security
+vulnerability privately, as [SECURITY.md](SECURITY.md) says.
 
 ## License
 
