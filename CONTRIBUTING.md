@@ -27,8 +27,10 @@ mvn verify
 Maintainers only. Releases come from a release pull request that
 [release-please](https://github.com/googleapis/release-please) keeps open.
 After each merge to `main` it works out the next version from the pull request
-titles (`fix` a patch, `feat` a minor, `feat!` or a `BREAKING CHANGE:` footer a
-major) and adds those changes to [CHANGELOG.md](CHANGELOG.md).
+titles (`fix` or `chore` a patch, `feat` a minor, `feat!` or a `BREAKING CHANGE:` footer a
+major) and adds those changes to [CHANGELOG.md](CHANGELOG.md). `chore` is for dependency
+updates and is listed under Dependencies; repository work (`ci`, `build`, `docs`,
+`test`, `refactor`) stays out of the release notes.
 
 To release, merge the release pull request. The `Release` workflow then tags
 the commit, publishes that version to Maven Central from the `release`
