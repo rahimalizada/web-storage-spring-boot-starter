@@ -49,8 +49,9 @@ CI runs `mvn package` on every push to `main` and every pull request.
   workflow refuses any other pull request title.
 - Every change reaches `main` through a pull request from its own branch,
   squash-merged once CI passes.
-- Renovate opens the dependency updates and merges minor and patch ones by
-  itself ([.github/renovate.json](.github/renovate.json)).
+- Dependabot opens the dependency updates daily ([.github/dependabot.yml](.github/dependabot.yml)):
+  minor and patch ones come grouped and merge by themselves once the checks
+  pass; each major comes alone, labelled `major`, for the owner to merge.
 
 ## Releasing
 
