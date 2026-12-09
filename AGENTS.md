@@ -55,6 +55,8 @@ CI runs `mvn package` on every push to `main` and every pull request.
 
 ## Releasing
 
-Follow "Releasing" in [CONTRIBUTING.md](CONTRIBUTING.md): a `vX.Y.Z` tag on
-`main` publishes to Maven Central and creates the GitHub release. Never edit
-the version in `pom.xml`.
+Follow "Releasing" in [CONTRIBUTING.md](CONTRIBUTING.md): merging the release
+pull request that release-please keeps open publishes to Maven Central and
+creates the GitHub release. Never edit the version in `pom.xml`, `CHANGELOG.md`
+or `.release-please-manifest.json` by hand; the release pull request is the
+owner's to merge.

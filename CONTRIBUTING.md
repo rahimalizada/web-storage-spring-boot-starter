@@ -24,22 +24,17 @@ mvn verify
 
 ## Releasing
 
-Maintainers only. A pushed `vX.Y.Z` tag on `main` builds the starter, sets
-that version, publishes it to Maven Central and creates a GitHub release. The
-publishing job runs in the `release` environment, which alone may use the
-signing key and the Maven Central login, and stops if the tag is not on `main`.
+Maintainers only. Releases come from a release pull request that
+[release-please](https://github.com/googleapis/release-please) keeps open.
+After each merge to `main` it works out the next version from the pull request
+titles (`fix` a patch, `feat` a minor, `feat!` or a `BREAKING CHANGE:` footer a
+major) and adds those changes to [CHANGELOG.md](CHANGELOG.md).
 
-```sh
-git tag vX.Y.Z
-```
+To release, merge the release pull request. The `Release` workflow then tags
+the commit, publishes that version to Maven Central from the `release`
+environment (which alone may use the signing key and the Maven Central login),
+attaches the jars to the GitHub release and publishes it.
 
-```sh
-git push origin vX.Y.Z
-```
-
-The version in `pom.xml` stays `1.0.0-SNAPSHOT`: the release workflow sets
-the real one from the tag. The release notes are generated from the merged
-pull requests and grouped by their labels
-([.github/release.yaml](.github/release.yaml)); they are the changelog. A
-published version cannot be changed on Maven Central: fix a broken one with a
-new version.
+The version in `pom.xml` stays `1.0.0-SNAPSHOT`: the workflow sets the real
+one. A published version cannot be changed on Maven Central or GitHub: fix a
+broken one with a new version.
