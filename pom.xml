@@ -81,8 +81,8 @@
     <testcontainers.version>2.0.5</testcontainers.version>
     <s3mock-testcontainers.version>5.2.3</s3mock-testcontainers.version>
 
-    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
-    <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <nexus-staging-maven-plugin.version>1.7.0</nexus-staging-maven-plugin.version>
     <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
