@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.36](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.35...v1.0.36) (2026-12-21)
+
+
+### Dependencies
+
+* **deps-dev:** bump the minor-and-patch group with 2 updates ([#741](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/741)) ([c141945](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/c141945d5a1a6a4747a3c022e485d9bd82675dd6))
+
 ## [1.0.35](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.34...v1.0.35) (2026-12-09)
 
 
