@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.38](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.37...v1.0.38) (2026-12-26)
+
+
+### Dependencies
+
+* **deps-dev:** bump org.apache.maven.plugins:maven-source-plugin from 3.4.0 to 3.5.0 in the minor-and-patch group ([#749](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/749)) ([3589a61](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/3589a617e13377dcba2b104f28bea13d47e35002))
+
 ## [1.0.37](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.36...v1.0.37) (2026-12-21)
 
 
