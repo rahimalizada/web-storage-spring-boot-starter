@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.38](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.37...v1.0.38) (2027-01-02)
+
+
+### Dependencies
+
+* **deps-dev:** bump org.apache.maven.plugins:maven-enforcer-plugin from 3.7.0 to 3.8.0 in the minor-and-patch group ([#751](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/751)) ([cb86399](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/cb86399d540d4bfc05cb67fb552a1cdf09e8d826))
+* **deps-dev:** bump org.apache.maven.plugins:maven-source-plugin from 3.4.0 to 3.5.0 in the minor-and-patch group ([#749](https://github.com/rahimalizada/web-storage-spring-boot-starter/issues/749)) ([3589a61](https://github.com/rahimalizada/web-storage-spring-boot-starter/commit/3589a617e13377dcba2b104f28bea13d47e35002))
+
 ## [1.0.37](https://github.com/rahimalizada/web-storage-spring-boot-starter/compare/v1.0.36...v1.0.37) (2026-12-21)
 
 
